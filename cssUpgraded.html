@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projucts</title>
+    <style>
+      body{
+        font-family: Arial ;
+      }
+      .space{
+        margin-bottom: 0.9cm;
+      }
+      .js-Subscribe{
+        border : none ;
+        background-color: black;
+        color: white ;
+        padding: 10px 15px ;
+        font-weight: bold;
+        border-radius: 50px ;
+        cursor : pointer;
+      }
+      .js-Subscribed{
+        background-color: rgb(240, 240, 240);
+        color: black ;
+      }
+      .js-calculate{
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 12px 15px;
+        font-size: 15px;
+        cursor: pointer
+      }
+      .js-cost{
+        padding: 10px;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button class="js-Subscribe space" onclick="Subscribe()" title="Click"></button>
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders over $40 = FREE shipping.</p>
+    <p><input placeholder="Cost of order" class="js-cost" onkeydown="enterkey(event)"> 
+    <button class="js-calculate space" onclick="calcul()" title="calculate final price">Calculate</button>
+    </p>
+    <p class="js-costShow"></p>
+    <p>
+      Rock Paper Scissors
+    </p>
+    <a class="space" href="http://127.0.0.1:5500/rockPaperScissorsCssUpdated.html">click here</a>
+    <script>
+      let buttonSub = document.querySelector('.js-Subscribe') ;
+      let buttonCal = document.querySelector('.js-calculate') ;
+      let ln = document.querySelector('.js-cost') ;
+      let lb = document.querySelector('.js-costShow') ;
+      let ls = localStorage ;
+      buttonSub.innerText = ls.getItem('Subscription') || "" ;
+      buttonSubSetToDeafaul()
+      function buttonSubSetToDeafaul(){
+        if (ls.getItem('Subscription')=="Subscribed"){
+          buttonSub.classList.add("js-Subscribed") ;
+        }
+      }
+      function Subscribe(){
+        buttonSub.innerText === "Subscribe" ? (buttonSub.innerText = "Subscribed", ls.setItem('Subscription',"Subscribed"),buttonSub.classList.add ("js-Subscribed") ): 
+        (buttonSub.innerText = "Subscribe", ls.setItem('Subscription',"Subscribe"),buttonSub.classList.remove("js-Subscribed") ) ;
+      }
+      function costCnd(ch){
+        let i = ch[0]=="$" ? 1:0
+        while (i<ch.lenght && '0123456789'.includes(ch[i]) ){
+          i++
+        }
+        return i == ch.lenght && ch != '' && ch != "$" && ch != "0" ;
+      }
+      function isdecimal(ch=''){
+        let i = 0 
+        while (i<ch.length && '0123456789'.includes(ch[i]) ){
+          i++
+        }
+        return i == ch.length && ch != '' }
+        function costCnd(ch){
+          ch = ch[0]=='$' ? ch.slice(1,ch.length) :  ch
+          return (ch.indexOf('.') > -1 ?  isdecimal(ch.slice(0,ch.indexOf('.'))) &&(isdecimal( ch.slice(ch.indexOf('.')+1,ch.length) )) : isdecimal(ch)) && ch !='0'
+        }
+        function calcul(){
+          let x = ln.value ;
+          x = x[0]=='$'? x.slice(1,x.length) : x ;
+          buttonCal.className = 'js-calculate'
+          costCnd(x) ? Number(x) >= 40 ?  lb.innerText = `$${x}` : lb.innerText = `$${Number(x)+10}` : lb.innerText = 'Invalid cost' ;
+          
+        }
+        function enterkey(event){
+            event.key=='Enter' && calcul()
+          }
+    </script>
+  </body>
+</html>
